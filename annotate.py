@@ -114,23 +114,42 @@ class Annotator:
         self.canvas.bind("<Button-1>", self._on_click)
 
         # Button bar
-        btn_frame = tk.Frame(self.root)
-        btn_frame.pack(fill="x", pady=5)
+        btn_frame = tk.Frame(self.root, bg="#f0f0f0", pady=8)
+        btn_frame.pack(fill="x")
 
-        tk.Label(btn_frame, text="Click on the image to annotate", fg="gray").pack(
-            side="left", padx=10
-        )
-        tk.Button(btn_frame, text="Undo last", command=self._undo).pack(
-            side="left", padx=5
-        )
+        tk.Label(
+            btn_frame,
+            text="Click on the image to annotate",
+            fg="#555555",
+            bg="#f0f0f0",
+            font=("Arial", 11),
+        ).pack(side="left", padx=12)
+
         tk.Button(
             btn_frame,
-            text="Send & Execute",
-            bg="#4CAF50",
-            fg="white",
-            font=("Arial", 12, "bold"),
+            text="↩  Undo",
+            bg="#e0e0e0",
+            fg="#222222",
+            font=("Arial", 11),
+            relief="flat",
+            padx=10,
+            pady=6,
+            cursor="hand2",
+            command=self._undo,
+        ).pack(side="left", padx=6)
+
+        tk.Button(
+            btn_frame,
+            text="⚡  Send & Execute",
+            bg="#FFD600",
+            fg="#111111",
+            font=("Arial", 13, "bold"),
+            relief="flat",
+            padx=16,
+            pady=8,
+            cursor="hand2",
             command=self._send_to_claude,
-        ).pack(side="right", padx=10)
+        ).pack(side="right", padx=12)
 
         self.root.mainloop()
 
